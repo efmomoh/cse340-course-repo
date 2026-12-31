@@ -1,3 +1,4 @@
+import "dotenv/config"; // Load environment variables from .env file
 import express from "express";
 import { fileURLToPath } from "url";
 import path from "path";
@@ -64,7 +65,7 @@ app.use((req, res, next) => {
     if (req.session && req.session.user) { // Check if the user is logged in by checking the session
         res.locals.isLoggedIn = true; // Set isLoggedIn to true if the user is logged in
     }
-    
+
     // Make the user object available in templates
     // This allows you to access user information in your EJS templates, such as the user's name or role.
     res.locals.user = req.session.user || null;
