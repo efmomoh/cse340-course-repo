@@ -306,3 +306,32 @@ CREATE TABLE IF NOT EXISTS project_volunteers (
         REFERENCES service_project(project_id)
         ON DELETE CASCADE -- If a project is deleted, remove all associated volunteer signups
 );
+
+-- Update project dates
+UPDATE service_project
+SET project_date = CASE title
+    WHEN 'School Vegetable Garden' THEN '2027-01-10'
+    WHEN 'Community Cleanup' THEN '2027-01-17'
+    WHEN 'Food Donation Drive' THEN '2027-01-24'
+    WHEN 'Youth Volunteer Program' THEN '2027-01-31'
+    WHEN 'Senior Support Program' THEN '2027-02-07'
+    WHEN 'Neighborhood Beautification' THEN '2027-02-14'
+    ELSE project_date
+END
+WHERE title IN (
+    'School Vegetable Garden',
+    'Community Cleanup',
+    'Food Donation Drive',
+    'Youth Volunteer Program',
+    'Senior Support Program',
+    'Neighborhood Beautification'
+);
+
+-- Verify updated project dates
+SELECT
+    project_id,
+    title,
+    project_date
+FROM service_project
+WHERE project_date >= CURRENT_DATE
+ORDER BY project_date ASC;

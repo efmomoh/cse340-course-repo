@@ -180,10 +180,11 @@ main p {
    ========================================================= */
 
 main ul {
-    max-width: 800px;
+    max-width: fit-content;
     margin: 24px auto;
     padding: 0;
     list-style: none;
+    text-align: center;
 }
 
 main li {
@@ -194,6 +195,8 @@ main li {
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
     transition: border-color 0.2s ease;
+    font-size: 20px;
+    font-weight: bold;
 }
 
 main li:hover {
@@ -240,7 +243,7 @@ main li:hover {
    ========================================================= */
 
 .category-list {
-    margin: 20px 0;
+    /* margin: 20px 0; */
     padding: 15px;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -380,7 +383,7 @@ form button {
     color: var(--color-surface);
     border: 1px solid var(--color-primary);
     border-radius: 4px;
-    font-size: 1rem;
+    font-size: 1.25rem;
     font-weight: 600;
     cursor: pointer;
     transition:
